@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper}
+
+\title{Noted on Future Scope and Milestones}
+\author{Dipankar Sarkar}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Types of Dependencies}
+The atomic composability model for Ethereum rollups can address various dependencies between transactions, ensuring smooth and secure interactions across different rollups or chains. The main types of dependencies include:
+
+\begin{enumerate}
+    \item \textbf{Sequential Dependencies}: A transaction on one rollup depends on the completion of a transaction on another. The model buffers the dependent transaction until the initial one is executed.
+    \item \textbf{Concurrent Dependencies}: Transactions need to occur simultaneously or within a close timeframe across rollups. The model uses timestamp-based controls for execution within a specific time window.
+    \item \textbf{Conditional Dependencies}: The execution of a transaction depends on specific conditions in another transaction. The model evaluates the initial transaction's outcome and executes subsequent transactions based on predefined conditions.
+    \item \textbf{Mutual (Bidirectional) Dependencies}: Transactions in different rollups are interdependent. The model ensures that no transaction is finalized until all in the dependency chain are confirmed, preventing deadlocks.
+    \item \textbf{Aggregate Dependencies}: A transaction depends on the aggregate outcome of multiple transactions. The model aggregates specified parameters and triggers the dependent transaction once conditions are met.
+    \item \textbf{Cyclic Dependencies}: Transactions form a cycle of dependencies, which can lead to deadlocks. The model includes mechanisms to detect and resolve such cycles.
+\end{enumerate}
+
+\textit{Implementation Notes:} Complexity management, security and validation, and fallback mechanisms are crucial for the system's integrity.
+
+\section*{Use Case of Multiple Transaction Dependency}
+Understanding multiple transactions dependent on each other in Ethereum rollups involves complex dependency chains.
+
+\subsection*{Scenario Description}
+A sequence of transactions where each execution depends on the previous one, potentially across different rollups.
+
+\subsection*{Handling Multi-Transaction Dependencies}
+\begin{itemize}
+    \item Buffering Transactions: Each transaction is buffered until its dependency is resolved.
+    \item Dependency Verification: Each transaction verifies the successful execution of its dependency.
+    \item Concurrent Execution Checks: The system enforces and verifies concurrent execution constraints.
+    \item Failure Handling: The system has mechanisms for failures, including reverting or compensating actions.
+    \item Communication Between Rollups: Essential for state tracking and execution coordination.
+\end{itemize}
+
+\subsection*{Example Workflow}
+\begin{enumerate}
+    \item Buffering: Subsequent transactions are buffered, waiting for the completion of precursor ones.
+    \item Execution and Confirmation: Transactions execute upon receiving confirmation of precursor completion.
+    \item Failure and Compensation: In case of failure, subsequent transactions are canceled or compensated.
+\end{enumerate}
+
+\subsection*{Implementation Considerations}
+Scalability, security, decentralization, and gas optimization are vital for the system design.
+
+\section*{DAG-based Dependency Mapping}
+Implementing a Directed Acyclic Graph (DAG) for transaction dependencies in Ethereum rollups poses unique challenges and opportunities.
+
+\subsection*{Feasibility of Deploying a DAG}
+\begin{itemize}
+    \item Representation: A DAG represents multiple transactions with various dependencies.
+    \item Buffering Mechanism: The model manages transactions waiting for dependency resolution.
+    \item Dependency Resolution: Continuous monitoring for dependency resolution is necessary.
+\end{itemize}
+
+\subsection*{Challenges}
+\begin{itemize}
+    \item Complex Dependency Tracking: Efficiently managing the DAG's dependencies is crucial.
+    \item Concurrency and Parallelism: Identifying and executing parallel transactions for efficiency.
+    \item Cyclic Dependency Detection: Detecting and handling inadvertent cycles in the DAG.
+    \item Scalability and Gas Costs: Optimizing gas costs associated with managing the DAG.
+\end{itemize}
+
+\subsection*{Implementation Approach}
+\begin{itemize}
+    \item Smart Contract Logic: Functions for buffering, dependency checking, and execution.
+    \item Off-Chain Monitoring: Handling DAG processing off-chain for gas optimization.
+    \item Event-Driven Execution: Using blockchain events to signal transaction completion.
+    \item Gas Optimization: Implementing gas-efficient methods for DAG transactions.
+    \item Fallback and Error Handling: Mechanisms for handling errors and failed transactions.
+\end{itemize}
+
+\textbf{Conclusion:} A sophisticated combination of on-chain mechanisms and off-chain processing is required to effectively manage a DAG of transactions in Ethereum rollups.
+
+\end{document}
